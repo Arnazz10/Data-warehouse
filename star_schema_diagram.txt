@@ -1,0 +1,85 @@
+================================================================================
+                    STAR SCHEMA - STREAMING DATA WAREHOUSE
+================================================================================
+
+                              ┌──────────────────┐
+                              │   fact_ratings   │  ← FACT TABLE (1,000 rows)
+                              │──────────────────│
+                              │ PK: fact_id      │
+                              │ FK: show_id ─────┼────┐
+                              │ FK: user_id ─────┼─┐  │
+                              │ FK: date_id ──┐  │ │  │
+                              │ rating        │  │ │  │
+                              │ watch_duration│  │ │  │
+                              │ completed     │  │ │  │
+                              └───────────────┘  │ │  │
+                                                 │ │  │
+                    ┌────────────────────────────┘ │  │
+                    │                              │  │
+                    │    ┌────────────────────┐    │  │
+                    │    │   dim_dates        │    │  │
+                    │    │────────────────────│    │  │
+                    │    │ PK: date_id ◄──────┘    │  │
+                    │    │ date                    │  │
+                    │    │ year                    │  │
+                    │    │ month                   │  │
+                    │    │ month_name              │  │
+                    │    │ quarter                 │  │
+                    │    │ day_of_week             │  │
+                    │    │ is_weekend              │  │
+                    │    └────────────────────┘    │  │
+                    │                              │  │
+                    │  ┌────────────────────┐      │  │
+                    │  │   dim_users        │      │  │
+                    │  │────────────────────│      │  │
+                    └──┤ PK: user_id ◄──────┘      │  │
+                       │ age_group                 │  │
+                       │ subscription_tier           │  │
+                       │ signup_date_id            │  │
+                       └────────────────────┘       │  │
+                                                   │  │
+                    ┌────────────────────┐         │  │
+                    │   dim_shows        │         │  │
+                    │────────────────────│         │  │
+                    │ PK: show_id ◄──────┴─────────┘  │
+                    │ title                          │
+                    │ genre ◄─── Natural Key         │
+                    │ platform ◄── Natural Key       │
+                    │ country                        │
+                    │ release_year                   │
+                    │ seasons                        │
+                    │ total_episodes                 │
+                    └────────────────────┘
+
+================================================================================
+                              SCHEMA EXPLANATION
+================================================================================
+
+FACT TABLE (fact_ratings):
+  - Central table containing measurable data (ratings, watch time)
+  - Links to all dimension tables via foreign keys
+  - Grain: One row per user rating event
+
+DIMENSION TABLES:
+  ┌─────────────┬──────────┬─────────────────────────────────────┐
+  │ Table       │ Rows     │ Description                         │
+  ├─────────────┼──────────┼─────────────────────────────────────┤
+  │ dim_dates   │ 500      │ Time dimension (2020-2021)          │
+  │ dim_shows   │ 20       │ TV shows with genre, platform info  │
+  │ dim_users   │ 100      │ User demographics and subscription  │
+  └─────────────┴──────────┴─────────────────────────────────────┘
+
+RELATIONSHIPS:
+  • fact_ratings → dim_shows (many-to-one: many ratings per show)
+  • fact_ratings → dim_users (many-to-one: many ratings per user)
+  • fact_ratings → dim_dates (many-to-one: many ratings per date)
+
+================================================================================
+                           STAR SCHEMA BENEFITS
+================================================================================
+
+1. SIMPLIFIED QUERIES: All dimensions directly join to the fact table
+2. PERFORMANCE: Fewer joins = faster analytical queries
+3. UNDERSTANDABILITY: Easy to understand for business users
+4. SCALABILITY: Dimensions can be updated independently
+
