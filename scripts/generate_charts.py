@@ -11,8 +11,8 @@ import duckdb
 
 
 ROOT = Path(__file__).resolve().parent.parent
-CHART_DIR = ROOT / "charts"
-DB_PATH = ROOT / "warehouse.db"
+DEFAULT_CHART_DIR = ROOT / "output" / "charts"
+DEFAULT_DB_PATH = ROOT / "warehouse.db"
 
 
 def save_svg(path: Path, content: str) -> None:
@@ -142,9 +142,9 @@ def line_chart_svg(title: str, labels: Iterable[str], values: Iterable[float], c
     return "".join(parts)
 
 
-def main() -> None:
-    CHART_DIR.mkdir(exist_ok=True)
-    con = duckdb.connect(str(DB_PATH), read_only=True)
+def generate_charts(db_path: Path = DEFAULT_DB_PATH, chart_dir: Path = DEFAULT_CHART_DIR) -> Path:
+    chart_dir.mkdir(parents=True, exist_ok=True)
+    con = duckdb.connect(str(db_path), read_only=True)
 
     top_shows = con.sql(
         """
@@ -185,7 +185,7 @@ def main() -> None:
     con.close()
 
     save_svg(
-        CHART_DIR / "top_shows_avg_rating.svg",
+        chart_dir / "top_shows_avg_rating.svg",
         bar_chart_svg(
             "Top 5 Shows by Average Rating",
             [row[0] for row in top_shows],
@@ -196,7 +196,7 @@ def main() -> None:
     )
 
     save_svg(
-        CHART_DIR / "subscription_completion_rate.svg",
+        chart_dir / "subscription_completion_rate.svg",
         bar_chart_svg(
             "Completion Rate by Subscription Tier",
             [row[0] for row in tier_completion],
@@ -207,7 +207,7 @@ def main() -> None:
     )
 
     save_svg(
-        CHART_DIR / "monthly_avg_rating_trend.svg",
+        chart_dir / "monthly_avg_rating_trend.svg",
         line_chart_svg(
             "Monthly Average Rating Trend",
             [row[0] for row in monthly_trend],
@@ -216,7 +216,12 @@ def main() -> None:
         ),
     )
 
-    print(f"Generated charts in {CHART_DIR}")
+    return chart_dir
+
+
+def main() -> None:
+    chart_dir = generate_charts()
+    print(f"Generated charts in {chart_dir}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,4 @@
+subscription_tier,avg_rating,avg_watch_duration_mins,completion_rate_pct,rating_events
+Standard,5.7,168.08,51.19,336
+Premium,5.48,162.05,51.78,421
+Basic,5.26,167.23,53.91,243

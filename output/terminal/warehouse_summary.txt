@@ -1,0 +1,28 @@
+Streaming Data Warehouse
+========================
+Database: warehouse.db
+
+Tables
+------
+dim_dates, dim_shows, dim_users, fact_ratings
+
+Row Counts
+----------
+fact_ratings    1000
+dim_users       100
+dim_shows       20
+dim_dates       500
+
+Core KPIs
+---------
+Average rating        : 5.5
+Average watch minutes : 165.33
+Completion rate (%)   : 52.1
+
+Top 5 Shows
+-----------
+You                rating=5.98  events=53
+Lucifer            rating=5.92  events=62
+Dark               rating=5.85  events=55
+Stranger Things    rating=5.76  events=49
+Breaking Bad       rating=5.68  events=60

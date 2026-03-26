@@ -44,11 +44,36 @@ The star schema diagram is available in [star_schema_diagram.txt](/home/arnab/da
 - [queries.sql](/home/arnab/datawarehouse_project/queries.sql): reusable analysis queries
 - [scripts/load_to_duckdb.py](/home/arnab/datawarehouse_project/scripts/load_to_duckdb.py): ETL/load script from CSV to DuckDB
 - [scripts/generate_charts.py](/home/arnab/datawarehouse_project/scripts/generate_charts.py): generates SVG charts from warehouse data
-- [charts/top_shows_avg_rating.svg](/home/arnab/datawarehouse_project/charts/top_shows_avg_rating.svg)
-- [charts/subscription_completion_rate.svg](/home/arnab/datawarehouse_project/charts/subscription_completion_rate.svg)
-- [charts/monthly_avg_rating_trend.svg](/home/arnab/datawarehouse_project/charts/monthly_avg_rating_trend.svg)
+- `output/`: generated artifacts including terminal summaries, query results, exported tables, and charts
 
 ## How To Run
+
+### Quick start
+
+Run the whole project from one command:
+
+```bash
+cd /home/arnab/datawarehouse_project
+python3 app.py
+```
+
+That command now also creates a clean `output/` folder with:
+
+- `output/terminal/warehouse_summary.txt`
+- `output/query_results/*.csv`
+- `output/db_tables/*.csv`
+
+Rebuild from CSV and generate charts in one go:
+
+```bash
+python3 app.py --rebuild --charts
+```
+
+That additionally creates:
+
+- `output/charts/top_shows_avg_rating.svg`
+- `output/charts/subscription_completion_rate.svg`
+- `output/charts/monthly_avg_rating_trend.svg`
 
 ### 1. Rebuild the warehouse from CSV files
 
